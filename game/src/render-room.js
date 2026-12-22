@@ -21,7 +21,7 @@ function bookRow(c,x,y,w,seed){let bx=x;const cols=['#7a2e2e','#2e4a6b','#3d5a34
     bx+=bw+2;}}
 export function drawRoom(c,S,t){
   // wall + wainscot + floor
-  grad(c,0,54,1280,520,[[0,'#2c2118'],[0.6,'#3d2d1e'],[1,'#2a1f14']]);
+  grad(c,0,54,1280,520,[[0,'#3d2d1e'],[0.6,'#52402a'],[1,'#3a2b1a']]);
   c.fillStyle='rgba(0,0,0,0.25)';for(let x=0;x<1280;x+=160)c.fillRect(x,54,3,520);
   grad(c,0,470,1280,104,[[0,'#241a10'],[1,'#1a120a']]);
   c.fillStyle='#4a3620';c.fillRect(0,466,1280,6);

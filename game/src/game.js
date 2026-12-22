@@ -24,7 +24,7 @@ function drawHUD(t){
   c.fillStyle='#f0dfae';c.font='bold 25px Georgia';c.textAlign='left';
   c.fillText("THE CLOCKMAKER'S VAULT",62,37);
   c.font='italic 14px Georgia';c.fillStyle='#b49b6d';
-  c.fillText('an escape room in three locks',392,37);
+  c.fillText('· escape room ·',428,37);
   const locks=[['CLOCK',S.flags.clockSolved],['SAFE',S.flags.safeOpen],['GEAR',S.flags.gearFitted&&S.flags.oiled]];
   locks.forEach(([n,open],i)=>{ const x=640+i*104;
     c.fillStyle=open?'#2e4a2a':'#4a2226';rr(c,x,12,94,30,6);c.fill();
@@ -69,7 +69,7 @@ function drawBottomBar(t){
   button(1154,736,110,48,'↺ Restart',()=>location.search='',{size:16});
 }
 function panelBox(w,h,title){ const x=(1280-w)/2,y=(720-h)/2+30;
-  c.fillStyle='rgba(5,3,2,0.62)';c.fillRect(0,54,1280,666);
+  c.fillStyle='rgba(5,3,2,0.42)';c.fillRect(0,54,1280,666);
   grad(c,x,y,w,h,[[0,'#3a2b1a'],[1,'#241a10']]);
   c.strokeStyle='#c9a45c';c.lineWidth=3;rr(c,x,y,w,h,14);c.stroke();
   c.strokeStyle='rgba(201,164,92,0.4)';c.lineWidth=1.5;rr(c,x+8,y+8,w-16,h-16,10);c.stroke();

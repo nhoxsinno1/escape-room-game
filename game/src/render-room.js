@@ -56,6 +56,31 @@ export function drawRoom(c,S,t){
   gear(c,640,116,30,10,t*0.07,'#8a6a34','#2c2118');
   for(const dx of[-120,-60,60,120]){c.strokeStyle='#8a6a34';c.lineWidth=4;c.beginPath();c.moveTo(640,116);c.quadraticCurveTo(640+dx,150,640+dx,112);c.stroke();candleAt(c,640+dx,112,26,t+dx);}
   candleAt(c,640,92,30,t);
+  // density pass: small wall clocks, hanging keys, dust in the moonbeam, floor clutter
+  for(const[wx,wy,wr,wa]of[[262,96,26,2.1],[640,300,20,5.4],[1058,96,24,0.7]]){
+    c.fillStyle='#241a10';c.beginPath();c.arc(wx,wy,wr+5,0,7);c.fill();
+    c.fillStyle='#e9dfc4';c.beginPath();c.arc(wx,wy,wr,0,7);c.fill();
+    c.strokeStyle='#8a6a34';c.lineWidth=3;c.beginPath();c.arc(wx,wy,wr,0,7);c.stroke();
+    c.fillStyle='#3a2c1c';for(let i=0;i<12;i++){const a=i*Math.PI/6;c.fillRect(wx+Math.cos(a)*(wr-5)-1,wy+Math.sin(a)*(wr-5)-1,2,2);}
+    c.strokeStyle='#241a10';c.lineWidth=3;c.beginPath();c.moveTo(wx,wy);
+    c.lineTo(wx+Math.cos(wa)*wr*0.55,wy+Math.sin(wa)*wr*0.55);c.stroke();
+    c.lineWidth=2;c.beginPath();c.moveTo(wx,wy);
+    c.lineTo(wx+Math.cos(wa*2.7)*wr*0.8,wy+Math.sin(wa*2.7)*wr*0.8);c.stroke();}
+  for(let i=0;i<4;i++){const kx=196+i*26,ky=392+((i*17)%14);
+    c.strokeStyle='rgba(201,164,92,0.75)';c.lineWidth=2;
+    c.beginPath();c.moveTo(kx,378);c.lineTo(kx,ky);c.stroke();
+    drawKeyShape(c,kx,ky+12,0.55,'#c9a45c');}
+  c.fillStyle='rgba(220,232,255,0.5)';
+  for(let i=0;i<46;i++){const dx=120+((i*67)%430),dy=330+((i*41)%360)+Math.sin(t*0.6+i)*4;
+    c.globalAlpha=0.12+((i*23)%40)/100;c.beginPath();c.arc(dx,dy,1.6,0,7);c.fill();}
+  c.globalAlpha=1;
+  gear(c,330,694,26,10,0.6,'rgba(138,106,52,0.85)','#2e2013');
+  gear(c,958,700,20,9,1.9,'rgba(138,106,52,0.8)','#2e2013');
+  c.save();c.translate(520,700);c.rotate(-0.18);c.fillStyle='#d9c9a3';c.fillRect(-34,-12,68,24);
+  c.strokeStyle='rgba(90,70,40,0.8)';c.lineWidth=1.5;
+  for(let i=0;i<4;i++){c.beginPath();c.moveTo(-28,-6+i*5);c.lineTo(24,-6+i*5);c.stroke();}c.restore();
+  c.save();c.translate(770,706);c.rotate(0.24);c.fillStyle='#cdbb92';c.fillRect(-28,-10,56,20);
+  c.strokeStyle='rgba(90,70,40,0.8)';for(let i=0;i<3;i++){c.beginPath();c.moveTo(-22,-4+i*5);c.lineTo(18,-4+i*5);c.stroke();}c.restore();
   // vignette
   const v=c.createRadialGradient(640,400,340,640,400,860);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,0.55)');
   c.fillStyle=v;c.fillRect(0,54,1280,666);
